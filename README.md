@@ -1,52 +1,102 @@
-# Healthcare Analytics Project
+# 🏥 Healthcare Analytics Dashboard
 
 Patient visits · doctor workload · abnormal lab results · treatment cost analysis.
 Prepared by Akshaya.
 
-## Folder structure
+**🔗 Live app:** [healthcare-analytics-dashboard-akshaya.streamlit.app](https://healthcare-analytics-dashboard-akshaya.streamlit.app/)
 
+---
+
+## 📌 Overview
+
+This project answers five core operational questions healthcare administrators care about:
+
+| # | Question | Metric |
+|---|---|---|
+| 1 | Who are we treating? | Average Patient Age |
+| 2 | Are patients getting the care they need after a visit? | Follow-Up Rate |
+| 3 | Which doctors are overloaded? | Doctor Workload |
+| 4 | Where should clinical attention focus? | Abnormal Lab Result Rate |
+| 5 | What's driving cost and revenue? | Treatment Cost / Visit |
+
+Pipeline: **synthetic dataset → SQL analysis → Excel dashboard → interactive Streamlit web app**.
+
+---
+
+## ✨ Features
+
+- **Live filtering** — department, condition, gender, age range, date, all from the sidebar
+- **6 real-time KPI cards** — total visits, avg age, follow-up rate, abnormal lab %, avg cost/visit, total revenue
+- **5-tab layout:** Overview · Doctor Workload · Lab Results · Cost & Revenue · Raw Data
+- **SQL layer** — full schema + 10 KPI/insight queries, runnable standalone via SQLite
+- **Excel dashboard** — formula-driven (not hardcoded), with live charts
+
+---
+
+## 🛠️ Tech Stack
 ```
-healthcare-analytics-project/
-├── data/                        # CSV dataset (900 visits, 300 patients, 12 doctors)
-│   ├── Patients.csv
-│   ├── Doctors.csv
-│   ├── Visits.csv
-│   └── Healthcare_Visits_Flat.csv   (denormalized — good for Power BI / Excel)
+| Layer | Tools |
+|---|---|
+| Data | Python (pandas, numpy) |
+| Database | SQLite / SQL |
+| BI Dashboard | Excel (openpyxl) |
+| Web App | Streamlit, Plotly |
+| Reporting | python-docx |
+| Deployment | Streamlit Community Cloud |
+```
+---
+
+## 📂 Folder Structure
+```
+healthcare-analytics-dashboard/
+├── app.py # Streamlit web app (main entry point)
+├── data/ # CSV dataset (900 visits, 300 patients, 12 doctors)
+│ ├── Patients.csv
+│ ├── Doctors.csv
+│ ├── Visits.csv
+│ └── Healthcare_Visits_Flat.csv # denormalized — good for Power BI / Streamlit
 ├── sql/
-│   └── healthcare_analytics.sql     # schema + all 5 KPI queries + insight queries
+│ └── healthcare_analytics.sql # schema + 5 KPI queries + insight queries
 ├── scripts/
-│   ├── generate_data.py             # regenerates the synthetic dataset
-│   ├── run_queries.py               # loads CSVs into SQLite and runs every SQL query
-│   ├── build_excel.py               # rebuilds the Excel dashboard from data/
-│   └── build_report.js              # rebuilds the Word project report
+│ ├── generate_data.py # regenerates the synthetic dataset
+│ ├── run_queries.py # loads CSVs into SQLite, runs every SQL query
+│ ├── build_excel.py # rebuilds the Excel dashboard from data/
+│ └── build_report.js # rebuilds the Word project report
 ├── outputs/
-│   ├── Healthcare_Analytics_Dashboard.xlsx   # KPI dashboard with live charts
-│   └── Healthcare_Analytics_Project_Report.docx
+│ ├── Healthcare_Analytics_Dashboard.xlsx
+│ └── Healthcare_Analytics_Project_Report.docx
 ├── requirements.txt
 └── README.md
 ```
 
-## Setup (VS Code)
+---
+
+## 🚀 Setup (VS Code)
 
 1. Open this folder in VS Code.
 2. Create a virtual environment (optional but recommended):
-   ```bash
+```bash
    python -m venv venv
    source venv/bin/activate      # Windows: venv\Scripts\activate
-   ```
+```
 3. Install dependencies:
-   ```bash
+```bash
    pip install -r requirements.txt
-   ```
+```
 
-## Run it
+## ▶️ Run It
+
+**Streamlit dashboard:**
+```bash
+streamlit run app.py
+```
+Opens at `http://localhost:8501`.
 
 **Run all SQL KPI queries against the dataset:**
 ```bash
 python scripts/run_queries.py
 ```
-This builds `healthcare.db` (SQLite) from the CSVs in `data/` and prints the result of every
-query in `sql/healthcare_analytics.sql` — including the 5 core KPIs.
+Builds `healthcare.db` (SQLite) from the CSVs in `data/` and prints the result of every query.
 
 **Regenerate the dataset from scratch:**
 ```bash
@@ -63,7 +113,9 @@ python scripts/build_excel.py
 node scripts/build_report.js
 ```
 
-## The 5 KPIs
+---
+
+## 📊 The 5 KPIs
 
 | KPI | Result |
 |---|---|
@@ -73,24 +125,22 @@ node scripts/build_report.js
 | Abnormal Lab Results | 26.4% overall (up to 45% for chronic conditions) |
 | Avg. Treatment Cost / Visit | ₹2,954 |
 
-## Streamlit app
+---
 
-An interactive dashboard (`app.py`) sits at the project root — filters by department,
-condition, and date range; live KPI cards, doctor workload, lab result split, cost/revenue
-charts, monthly trend, and a raw-data view with CSV export.
+## 🔍 Key Insights
 
-Run locally:
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
-Opens at `http://localhost:8501`.
+- Chronic conditions (Diabetes, Cardiac Issue, Neurological Disorder, Hypertension) show abnormal-lab rates of **38–45%** — flagging where closer lab monitoring pays off.
+- The top 5 doctors each carry **78–87 visits**, meaningfully above the department average — a workload-balancing opportunity.
+- Cardiac Issue and Neurological Disorder cases have the highest average cost per visit (**₹6,000–7,400**), making them the largest revenue drivers.
 
-### Deploy free on Streamlit Community Cloud
+---
+
+## ☁️ Deploy on Streamlit Community Cloud
+
 1. Push this repo to GitHub (see below).
 2. Go to [share.streamlit.io](https://share.streamlit.io), sign in with GitHub.
-3. Click **New app** → pick this repo → set main file to `app.py` → **Deploy**.
-4. You get a public URL like `https://yourname-healthcare-analytics.streamlit.app`.
+3. **New app** → pick this repo → main file `app.py` → **Deploy**.
+4. Auto-redeploys on every push to `main`.
 
 ## Push to GitHub
 
@@ -99,13 +149,19 @@ git init
 git add .
 git commit -m "Healthcare analytics project: SQL + Excel dashboard + Streamlit app"
 git branch -M main
-git remote add origin https://github.com/<your-username>/healthcare-analytics-project.git
+git remote add origin https://github.com/yrakshaya07/healthcare-analytics-dashboard.git
 git push -u origin main
 ```
-(Create the empty repo on GitHub first — no README/license, since this folder already has one.)
 
 ## Notes for Power BI
 
 Import `data/Healthcare_Visits_Flat.csv` directly, or import the three normalized tables
-(`Patients.csv`, `Doctors.csv`, `Visits.csv`) and relate them on `PatientID` / `DoctorID` if you
-want a proper star-schema model.
+(`Patients.csv`, `Doctors.csv`, `Visits.csv`) and relate them on `PatientID` / `DoctorID` for a
+proper star-schema model.
+
+---
+
+## 👤 Author
+
+**Akshaya** — M.Tech Integrated Data Science, VIT Vellore
+[GitHub](https://github.com/yrakshaya07)
