@@ -6,8 +6,33 @@ Prepared by Akshaya.
 **🔗 Live app:** [healthcare-analytics-dashboard-akshaya.streamlit.app](https://healthcare-analytics-dashboard-akshaya.streamlit.app/)
 
 ---
+##  Problem Statement
 
-## 📌 Overview
+Hospitals and clinics generate visit-level data every day, but it rarely gets turned into
+decisions. Administrators can't easily answer basic operational questions:
+
+- Which doctors are overloaded and at risk of burnout?
+- Which conditions are producing the most abnormal lab results — and are patients getting
+  the follow-up care they need?
+- Where is treatment cost concentrated, and which conditions actually drive revenue?
+
+Without a consolidated view, these patterns stay buried across disconnected records —
+leading to uneven doctor workloads, missed follow-ups, and poor cost visibility.
+
+**Goal:** Build an end-to-end analytics solution — from raw visit data to a live,
+filterable dashboard — that surfaces these patterns instantly for both technical
+(SQL/Excel) and non-technical (web dashboard) stakeholders.
+
+##  Business Impact
+
+- **Workforce planning** — flags doctors carrying above-average visit loads, so admins
+  can redistribute patients before burnout affects care quality.
+- **Clinical prioritization** — surfaces which conditions have the highest abnormal-lab
+  rates, helping direct monitoring resources where they matter most.
+- **Financial visibility** — breaks down cost and revenue by condition and department,
+  supporting budgeting and resource allocation decisions.
+
+##  Overview
 
 This project answers five core operational questions healthcare administrators care about:
 
@@ -23,7 +48,7 @@ Pipeline: **synthetic dataset → SQL analysis → Excel dashboard → interacti
 
 ---
 
-## ✨ Features
+##  Features
 
 - **Live filtering** — department, condition, gender, age range, date, all from the sidebar
 - **6 real-time KPI cards** — total visits, avg age, follow-up rate, abnormal lab %, avg cost/visit, total revenue
@@ -33,7 +58,7 @@ Pipeline: **synthetic dataset → SQL analysis → Excel dashboard → interacti
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 ```
 | Layer | Tools |
 |---|---|
@@ -46,7 +71,7 @@ Pipeline: **synthetic dataset → SQL analysis → Excel dashboard → interacti
 ```
 ---
 
-## 📂 Folder Structure
+##  Folder Structure
 ```
 healthcare-analytics-dashboard/
 ├── app.py # Streamlit web app (main entry point)
@@ -71,7 +96,7 @@ healthcare-analytics-dashboard/
 
 ---
 
-## 🚀 Setup (VS Code)
+##  Setup (VS Code)
 
 1. Open this folder in VS Code.
 2. Create a virtual environment (optional but recommended):
@@ -84,7 +109,7 @@ healthcare-analytics-dashboard/
    pip install -r requirements.txt
 ```
 
-## ▶️ Run It
+##  Run It
 
 **Streamlit dashboard:**
 ```bash
@@ -115,7 +140,7 @@ node scripts/build_report.js
 
 ---
 
-## 📊 The 5 KPIs
+##  The 5 KPIs
 
 | KPI | Result |
 |---|---|
@@ -127,7 +152,7 @@ node scripts/build_report.js
 
 ---
 
-## 🔍 Key Insights
+##  Key Insights
 
 - Chronic conditions (Diabetes, Cardiac Issue, Neurological Disorder, Hypertension) show abnormal-lab rates of **38–45%** — flagging where closer lab monitoring pays off.
 - The top 5 doctors each carry **78–87 visits**, meaningfully above the department average — a workload-balancing opportunity.
@@ -135,7 +160,7 @@ node scripts/build_report.js
 
 ---
 
-## ☁️ Deploy on Streamlit Community Cloud
+##  Deploy on Streamlit Community Cloud
 
 1. Push this repo to GitHub (see below).
 2. Go to [share.streamlit.io](https://share.streamlit.io), sign in with GitHub.
@@ -161,7 +186,7 @@ proper star-schema model.
 
 ---
 
-## 👤 Author
+##  Author
 
 **Akshaya** — M.Tech Integrated Data Science, VIT Vellore
 [GitHub](https://github.com/yrakshaya07)
